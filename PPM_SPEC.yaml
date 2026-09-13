@@ -19,23 +19,63 @@ measurement:
   stereo_evidence:
     - lr_measurements
   require_independent_lr_for_new_fir: true
+  lr_role: validation_summation_coherence_constraint
+  lr_is_not_common_spectral_source: true
   impulse_response_is_primary_object: true
+  current_atc_raw_reference:
+    date: 2026-08-07
+    center_repeats_per_channel: 3
+    spatial_offsets:
+      - left
+      - right
+      - forward
+      - up
+    lr_center_repeats: 3
+    acoustic_timing_reference: true
 
 acoustic_normalization:
   reference_scope_hz: [20, 20000]
   reference_shape: horizontal
   reference_role: physical_prior_and_constraint
+  line_height_source: robust_central_plateau
+  forbid_local_null_as_line_anchor: true
+  current_reference_plateau_hz: [300, 10000]
   broad_smoothing:
     one_sixth_octave_like_weight: 0.70
     one_twelfth_octave_like_weight: 0.30
+    domain: power
     status: project_implementation_detail
   excess_ceiling_db: 1.0
   excess_ceiling_status: project_engineering_rule
-  peak_policy: strong_cut_authority_if_broad_repeatable_and_spatially_supported
+  peak_policy: strong_cut_authority_if_broad_repeatable_spatially_supported_and_physically_correctable
   deficit_policy: conservative
   automatic_null_fill: false
   automatic_bass_shelf: false
   preserve_low_frequency_extension: true
+
+low_frequency_extension:
+  branch: atc_only_scm20
+  philosophy: harvest_natural_extension
+  physical_line_below_reliable_bandwidth: ceiling_not_mandatory_target
+  if_raw_above_line: cut_toward_line
+  if_raw_on_line: preserve
+  if_raw_below_line: do_not_force_to_line
+  impose_anechoic_rolloff_as_in_room_target: false
+  manufacture_extension_with_deep_lf_boost: false
+  visual_high_pass_for_proportionality: false
+  beta12_16_authority_hz:
+    fade_in: [12, 20]
+    full_raw_lf_ceiling: [20, 60]
+    fade_back_to_parent: [60, 75]
+    parent_exact_above_hz: 75
+  beta12_16_raw_findings:
+    natural_rolloff_hz: [20, 35]
+    room_supported_excess_hz: [40, 52]
+    deficit_or_cancellation_like_hz: [55, 60]
+  speaker_capability_context:
+    scm20_low_frequency_cutoff_hz_minus_6db: 55
+    source: ATC_documentation
+    interpretation: capability_evidence_not_required_in_room_target
 
 correction_authority:
   excess_evidence:
@@ -53,13 +93,26 @@ correction_authority:
     - cancellation_risk
     - loudspeaker_bandwidth
   lr_only_null_default: do_not_force_flat
+  listening_role: validation_flag_not_target_generator
 
 phase:
   policy: objective_physics_based
+  current_reference: BETA12.15_DIRAC_TRINNOV_PHASE_RECONSTRUCTION
+  inherited_by_current_filter: true
   arbitrary_percentage_correction: false
+  flatten_wrapped_phase_visually: false
+  maximize_lr_spl_as_objective: false
+  copy_one_channel_phase_to_other: false
   correct_only_stable_attributable_excess_phase: true
+  low_frequency_phase_blanket_prohibition: false
+  low_frequency_phase_requires_stronger_evidence: true
   blindly_invert_room_low_frequency_phase: false
-  current_reference: RAW5
+  layers:
+    - independent_lr_direct_excess_phase
+    - bounded_multi_position_interspeaker_differential_phase
+  spatial_robustness_required: true
+  preserve_common_timing_unless_explicit_timing_stage: true
+  constrain_pre_response_or_preringing: true
 
 ppm:
   comparator: ideal_reference_same_intended_level
@@ -77,11 +130,14 @@ ppm:
   posthoc_decay_to_db_rule: false
   generic_equal_loudness_bass_boost: false
   residual_is_automatically_eq_gain: false
+  fresh_measurement_required_after_material_stage1_change: true
 
 optimizer:
   closed_loop: true
   sequence:
-    - measure_raw
+    - measure_true_raw_lr_independently
+    - derive_full_band_physical_line
+    - classify_correction_authority
     - acoustic_normalize
     - render_fir
     - remeasure
@@ -89,7 +145,24 @@ optimizer:
     - propose_physically_admissible_residual
     - rerender
     - recompute_ppm
+    - solve_phase_only_where_evidence_supports
+    - apply_atc_informed_lf_extension_ceiling
+    - verify_integrity
     - accept_only_if_improved_without_artifacts
+
+rendering:
+  sample_rate_hz: 96000
+  camilla_chunksize: 2048
+  camilla_enable_rate_adjust: true
+  camilla_target_level: 2048
+  camilla_adjust_period: 10
+  capture_device: BlackHole 16ch
+  capture_channels: 2
+  playback_device: Mytek Brooklyn DAC
+  playback_channels: 2
+  coreaudio_format_field_forced: false
+  stereo_mixer_db_per_channel: -3.0
+  version_prefix_required_in_filenames: true
 
 acceptance_tests:
   - identity
@@ -102,7 +175,26 @@ acceptance_tests:
   - closed_loop_improvement
   - frozen_regression
   - acoustic_baseline_integration
+  - magnitude_integrity
+  - phase_integrity
+  - spatial_robustness
+  - lr_stereo_constraint
+  - headroom_and_loudspeaker_safety
 
 current_reference:
-  filter: Beta3
-  fresh_ppm_after_fullband_normalization: false
+  filter: BETA12.16_RAW_LF_CEILING_20_60
+  parent: BETA12.15_DIRAC_TRINNOV_PHASE_RECONSTRUCTION
+  role: current_best_atc_only_listening_and_regression_reference
+  date: 2026-09-13
+  phase_parent_preserved_to_numerical_precision: true
+  artifact_sha256:
+    camilla_zip: 6c086c9c6fa142fd25652694b4633721aeb751840e5585b0151e6a65fed9e6dc
+    roon_zip: 32e5de399b90bd13d2ed8a336070904252bd508342cfbdaac3cdd61360a1079b
+
+future_2_2_branch:
+  separate_physical_substrate: true
+  preserve_beta12_16_as_control: true
+  atc_initial_subwoofer_frequency_hz: 65
+  frequency_status: manufacturer_recommended_initial_setting_not_immutable_law
+  remeasure_after_dirac_integration: true
+  rerun_physical_line_and_ppm_on_measured_2_2_system: true
