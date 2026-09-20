@@ -1,0 +1,218 @@
+GAMMA — PLAIN-ENGLISH EXPERIMENTAL PLAN
+Status: Working protocol. Define the rules before looking at Gamma data.
+Purpose: Test the correction method manually and objectively before coding it.
+
+CORE PRINCIPLE
+
+Gamma is not a voicing exercise. The goal is to remove measurable/correctable system and room error using rules chosen before the results are known. Listening is validation and a way to detect model failure or artifacts; it is not used to draw the target curve.
+
+The rules and target stay fixed during a stage. Closed-loop remeasurement is expected and is not considered changing the method.
+
+1. TAKE TRUE RAW BASELINE MEASUREMENTS
+
+Use the Mytek -> ATC system with no FIR correction.
+
+At the listening position, with the microphone fixed:
+- L x3
+- R x3
+- actual LR x3
+
+Preserve the complete impulse responses and all measurement/calibration metadata.
+
+Also take close measurements of each loudspeaker at approximately 1 ft, centered in a repeatable position between the tweeter and woofer. These are evidence about what is present at the loudspeaker before the room dominates the measurement; they are not automatically the room-correction target.
+
+Take a defined 3-inch spatial cloud around the listening position before correction. The cloud is stability/correctability evidence, not an averaged target.
+
+2. RUN THE CONTROLLED -3 dB CALIBRATION-CUT EXPERIMENT
+
+Without moving the microphone or changing the physical system, repeat the LP L x3, R x3 and LR x3 measurements with one known -3.0 dB broadband electrical gain change.
+
+This is a ground-truth intervention. It tests whether the measured acoustic system follows a known linear gain change, whether the importer/calibration preserves that change, whether compensated response shape remains invariant, and whether phase/group delay remains stable.
+
+Do not interpret this broadband -3 dB test as frequency-specific correction authority. If later frequency-specific perturbation tests are useful, define them separately before using their results.
+
+The calibration-cut test must pass before trusting more complicated closed-loop optimization.
+
+3. DERIVE AND FREEZE THE PHYSICAL MAGNITUDE LINE
+
+Use the raw measurements and the predefined Gamma line-solving rule to derive one horizontal physical reference for the stereo LR magnitude objective.
+
+The line must:
+- come from robust/reliable response evidence, not a local null;
+- be low enough that the solution is primarily attenuation;
+- keep any required boosts small, manageable and physically defensible;
+- not be dragged downward by natural LF/HF rolloff or cancellation merely to avoid classifying those deficits.
+
+Once the Gamma physical line is chosen, freeze it for the magnitude stage. Do not move it later to make a correction easier or to fit listening preference.
+
+4. REMOVE CORRECTABLE EXCESS ABOVE THE LINE
+
+Across the usable spectrum, identify genuine correctable LR magnitude excess.
+
+L and R are independent actuators serving the LR magnitude objective. Do not force L and R individually onto separate copies of the physical line, and do not apply the same frequency-dependent correction to both channels merely for convenience.
+
+Where evidence establishes correction authority, attenuate the excess toward the frozen line.
+
+The intended result is a psychoacoustically/broadly smoothed LR magnitude response that is literally as straight as the physical system permits.
+
+5. CLOSE THE CUT STAGE BY REMEASUREMENT
+
+Deploy the cut candidate and remeasure L x3, R x3 and LR x3 at the LP.
+
+The measured result is ground truth.
+
+Calculate the remaining correctable residual against the same frozen line and correct it again if necessary.
+
+Repeat:
+MEASURE -> CALCULATE RESIDUAL -> CORRECT -> REMEASURE
+
+until the predetermined Gamma magnitude tolerance is met in regions with correction authority.
+
+Do not change the line or correction philosophy during this loop.
+
+6. INVESTIGATE EVERY MEANINGFUL DEFICIT BELOW THE LINE
+
+Do not automatically boost a deficit and do not automatically reject all boosts.
+
+Classify each meaningful below-line event using:
+- repeatability;
+- separate L and R behavior;
+- actual LR complex summation;
+- raw 3-inch cloud stability;
+- close-speaker evidence where relevant;
+- bandwidth;
+- cancellation/coherence evidence;
+- loudspeaker bandwidth/capability;
+- required gain and headroom;
+- response to any explicitly defined perturbation test.
+
+If the evidence shows a broad, repeatable, stable, physically supported deficit that can be moved predictably and safely, grant positive correction authority and move LR toward the frozen line using independent L/R actuation as appropriate.
+
+7. PROTECT NULLS AND PHYSICALLY UNSUPPORTED DEFICITS
+
+Do not force deep nulls, destructive LR cancellations, spatially unstable holes, natural unsupported LF/HF rolloff, or other physically unsafe/unresponsive deficits onto the line.
+
+Every significant deviation intentionally left below the line should have an explicit classification/reason.
+
+8. CLOSE AND FREEZE GAMMA MAGNITUDE
+
+After authorized boosts/corrections, remeasure L x3, R x3 and LR x3.
+
+Continue the same closed loop only for remaining demonstrably correctable residuals.
+
+When the predetermined acceptance criterion is met:
+- freeze the magnitude solution;
+- save the measurements and filter as a Gamma checkpoint;
+- do not hand-voice the result.
+
+Repeat the same defined 3-inch spatial cloud after magnitude correction. Compare RAW cloud vs GAMMA MAGNITUDE cloud to verify that the center correction did not create spatially fragile behavior.
+
+Center/actual LR is the magnitude objective; the cloud is robustness/correctability evidence.
+
+9. RUN PPM ONLY FROM THE FRESH MEASURED GAMMA-MAGNITUDE SYSTEM
+
+PPM begins from fresh measured corrected impulse responses, not from a predicted response and not from stale raw measurements.
+
+Objective:
+PPM(f) = P[h_measured, intended level] - P[h_ideal, intended level]
+Target: PPM(f) = 0 dB.
+
+PPM evaluates the perceptual consequence of the complete measured IR. Magnitude, temporal persistence/decay, reflections, masking, auditory frequency selectivity, level dependence and temporal integration act through the auditory model rather than through arbitrary post-hoc EQ penalties.
+
+A PPM residual is an error signal, not automatically an inverse EQ curve.
+
+Only physically admissible candidate corrections are allowed.
+
+10. CLOSE PPM IN A MEASURE -> RERENDER -> RECOMPUTE LOOP
+
+For a PPM-supported candidate:
+- apply the physically admissible actuator;
+- render the new L/R correction;
+- deploy it;
+- remeasure;
+- recompute PPM from the actual new IRs;
+- accept only changes that move the system toward PPM=0 without unacceptable artifacts or violation of physical correction authority.
+
+Repeat only until the predefined PPM acceptance/stopping criterion is met.
+
+Then freeze the PPM stage.
+
+11. APPLY STANDARDIZED FINAL MAKEUP GAIN / LEVEL STAGING
+
+After the spectral/perceptual correction is complete, determine the appropriate common broadband makeup gain so that the completed Gamma system is referenced to the same defined intended operating level as the initial system while preserving required digital and loudspeaker headroom.
+
+A common global L/R gain is allowed; it is not shared frequency-dependent spectral shaping.
+
+The makeup-gain calculation and headroom requirement must be defined mathematically before Gamma final acceptance.
+
+12. KEEP PHASE AS A SEPARATE EXPERIMENT
+
+Do not mix generalized phase correction into the magnitude or PPM objective.
+
+After Magnitude + PPM is accepted, phase may be investigated separately.
+
+Only stable, physically attributable, spatially supported phase behavior receives correction authority. Do not flatten wrapped phase visually, maximize LR SPL as a phase objective, copy one channel's phase correction to the other, or use arbitrary correction percentages.
+
+A phase candidate must be compared against the accepted NO-PHASE Gamma state and must earn inclusion through objective measurement/PPM evidence plus artifact-free listening validation.
+
+If it does not, Gamma Final contains no additional generalized phase correction.
+
+13. FINAL GAMMA VERIFICATION AND FREEZE
+
+Before declaring Gamma complete, verify at minimum:
+- repeated L/R/LR measurement integrity;
+- magnitude convergence to the frozen line wherever correction authority exists;
+- explicit classification of remaining departures;
+- RAW-cloud vs corrected-cloud robustness;
+- PPM convergence toward the predefined zero/tolerance;
+- independent L/R integrity;
+- LR stereo/coherence constraint;
+- phase integrity;
+- FIR/rendering integrity;
+- headroom and loudspeaker safety;
+- common makeup gain;
+- identical intended transfer/gain across every supported Roon sample rate;
+- provenance of source measurements, parameters, filter versions and hashes.
+
+Once Gamma passes the predetermined acceptance gates, freeze it. Do not continue adjusting it merely from preference.
+
+14. TRANSFER THE PROVEN METHOD TO MINIDSP
+
+After Gamma succeeds on the Mytek/ATC system, transfer the proven methodology to the miniDSP/Flex system.
+
+Do not blindly copy FIR coefficients. The Flex has a different low-frequency physical substrate because of the dual subs, crossover, delays, levels and LF processing.
+
+Preserve the same objective methodology and ATC-room correction philosophy where applicable, remeasure the actual Flex system, close its residuals objectively, verify it, and freeze it.
+
+GAMMA DATA ROLES
+
+- LP center L/R repeats: independent acoustic source/actuator evidence.
+- LP actual LR repeats: primary stereo magnitude objective and summation/coherence evidence.
+- 3-inch cloud: spatial stability and correction-authority evidence; not an averaged target.
+- Close-speaker measurements: evidence for speaker-originated vs room-created behavior; not automatically a target.
+- -3 dB broadband calibration cut: known intervention for level/calibration/linearity/PPM sanity; not frequency-specific correction authority.
+- Corrected-state measurements: ground truth and closed-loop forward-model calibration.
+- Listening: artifact/model-failure validation; never target generation.
+
+OPEN ITEMS THAT MUST BE FROZEN BEFORE GAMMA EXECUTION/CODING
+
+The repository currently identifies several mathematics/thresholds that still require formal definition. Do not invent them during a run:
+- exact broad-response smoothing representation;
+- exact physical-line estimator;
+- exact magnitude convergence tolerance;
+- correction-authority classifier and spatial-stability metric;
+- cancellation/coherence classifier;
+- positive-gain/headroom limits;
+- independent L/R allocation/regularization serving the LR objective;
+- exact PPM auditory front end and absolute level calibration;
+- temporal integration model;
+- exact frequency-resolved PPM residual/reduction;
+- PPM stopping tolerance;
+- PPM residual -> admissible actuator optimizer;
+- final makeup-gain metric and required headroom;
+- phase acceptance thresholds;
+- Roon multirate transfer acceptance tolerance.
+
+REPRODUCIBILITY RULE
+
+Do not implement Gamma from conversational memory. The repository specification, Gamma protocol, measurement manifests, source code, tests, and committed decision records are the authority. If a rule changes during research, change the documented specification first and record why.
