@@ -1,0 +1,286 @@
+PPM DELTA29 — RESEARCH-TAPERED TEMPORAL CONFIDENCE CHECKPOINT
+Date: 2026-09-26
+
+PURPOSE
+
+DELTA29 tests whether temporal persistence should influence the authority of the existing PPM magnitude model.
+
+The immediate listening observation after DELTA27 was a remaining sense of low-mid buildup / held energy despite the system becoming exceptionally smooth and open. Rather than applying a subjective low-mid cut, the existing D18 impulse responses were examined for objective temporal evidence.
+
+This checkpoint preserves DELTA27 as the control and changes one variable only: positive MACRO restoration is reduced where measured low-frequency decay is unusually persistent according to a research-derived, frequency-dependent perceptual trajectory.
+
+SUBJECTIVE RESULT AT CHECKPOINT
+
+Initial DELTA29 listening report:
+"this is sounding really calm"
+
+This is preliminary listening evidence only. DELTA29 is not yet considered a final validated PPM model. DELTA27 remains the control.
+
+FOUNDATION RETAINED FROM DELTA27
+
+DELTA29 is rebuilt from the exact DELTA18 FIR foundation. It retains:
+- DELTA26/27 three-scale magnitude architecture: macro + regional + fine.
+- Independent final L/R correction curves.
+- No forced L/R symmetry in final correction.
+- Regional and fine attenuation behavior unchanged.
+- Macro cuts unchanged.
+- No null filling.
+- Magnitude-domain correction only; DELTA18 phase is preserved.
+- DELTA27 D17-derived broad extreme-HF measurement repair.
+- Existing frequency-dependent reduction in fine/regional authority toward high frequencies.
+
+The temporal experiment does not replace the three-scale magnitude model. It modifies confidence in one specific action performed by that model: adding positive broad-band macro energy.
+
+WHY DECAY WAS INVESTIGATED
+
+The D27 magnitude model sometimes restores broad energy in the low mids because the broad measured SPL lies below the macro target. However, steady-state magnitude does not describe how long acoustic energy persists.
+
+A frequency region can therefore be:
+1. somewhat low in steady-state SPL, yet
+2. unusually persistent in time.
+
+Blindly restoring all of the apparent magnitude deficit can then increase perceived fullness / held energy even though the steady-state response looks reasonable.
+
+The working hypothesis became:
+
+Temporal persistence should act as a confidence modifier on positive macro magnitude correction.
+
+It should not initially be treated as an independent EQ generator.
+
+TEMPORAL MEASUREMENT METHOD
+
+The existing direct D18 L/R REW impulse responses are used independently.
+
+For each channel:
+- apply a fourth-order zero-phase octave bandpass around the analysis frequency;
+- begin the energy analysis from the band-limited direct peak;
+- calculate the Schroeder reverse-integrated energy decay curve;
+- fit the decay slope from -5 dB to -25 dB;
+- extrapolate this slope to a T20-equivalent 60 dB decay time.
+
+These values are comparative small-room decay metrics. They are not claimed to be diffuse-field laboratory RT60 measurements.
+
+IMPORTANT LOW-FREQUENCY LIMITATION
+
+The single-position T20 estimator becomes unstable at the extreme bottom of the spectrum. DELTA29 therefore does not allow a single whole-spectrum decay formula to drive correction blindly.
+
+The strongest perceptual modal-decay evidence used for this experiment covers 63–250 Hz. Temporal correction authority is explicitly constrained around that range.
+
+RESEARCH-DERIVED PERCEPTUAL TRAJECTORY
+
+The primary perceptual basis is the published music-based modal-decay threshold work by Fazenda, Stephenson, and Goldberg (JASA, 2015).
+
+Reported endpoint thresholds used here:
+- 63 Hz: approximately 0.51 s
+- 250 Hz: approximately 0.12 s
+
+The intermediate threshold trajectory in DELTA29 is an engineering interpolation in log-frequency between those published endpoints. Intermediate interpolated values are NOT claimed to be individually measured thresholds from the paper.
+
+This produces a frequency-dependent reference rather than using one fixed decay time across the bass.
+
+DECAY RATIO
+
+For each frequency:
+
+decay_ratio(f) = measured_decay(f) / perceptual_threshold(f)
+
+Interpretation:
+- ratio <= 1: decay does not exceed the threshold trajectory; temporal term does nothing.
+- ratio > 1: temporal persistence progressively reduces confidence in positive macro restoration.
+- ratio >= 2: temporal suppression reaches its configured maximum.
+
+The ratio is not used to generate an independent negative EQ curve.
+
+FREQUENCY AUTHORITY TAPER
+
+Temporal authority is frequency constrained:
+
+- <=50 Hz: zero
+- 50–63 Hz: smooth fade in
+- 63–250 Hz: full temporal authority
+- 250–350 Hz: smooth fade out
+- >=350 Hz: zero
+
+This is deliberately conservative.
+
+Above the modal/perceptual evidence range, temporal measurements can remain useful diagnostically, but DELTA29 does not use them to alter magnitude correction.
+
+TEMPORAL-TO-MAGNITUDE MAPPING
+
+Only positive MACRO correction can be changed.
+
+For decay ratios from 1 to 2:
+- positive macro boost authority is progressively reduced.
+
+At ratio >=2:
+- maximum positive-macro suppression = 65%.
+
+The frequency authority taper multiplies this suppression.
+
+Conceptually:
+
+severity = clamp(decay_ratio - 1, 0, 1)
+
+suppression = 0.65 * severity * frequency_taper
+
+if macro_correction > 0:
+    macro_after = macro_before * (1 - suppression)
+else:
+    macro_after = macro_before
+
+The temporal term therefore:
+- CAN reduce an existing positive macro boost;
+- CANNOT create a new cut;
+- CANNOT deepen an existing macro cut;
+- CANNOT alter regional attenuation;
+- CANNOT alter fine attenuation;
+- CANNOT fill a null.
+
+This asymmetry is intentional. Long decay is evidence that adding more broad energy may be inappropriate; it is not automatically evidence that ordinary magnitude EQ can or should correct the physical decay itself.
+
+MEASURED D18 TEMPORAL FINDINGS
+
+Representative octave-band T20-equivalent results:
+
+Frequency    Left       Right
+63 Hz        0.607 s    0.588 s
+100 Hz       0.482 s    0.245 s
+125 Hz       0.406 s    0.231 s
+160 Hz       0.317 s    0.245 s
+200 Hz       0.344 s    0.328 s
+250 Hz       0.401 s    0.359 s
+315 Hz       0.399 s    0.370 s
+400 Hz       0.345 s    0.305 s
+500 Hz       0.356 s    0.330 s
+630 Hz       0.425 s    0.375 s
+1 kHz        0.423 s    0.445 s
+2 kHz        0.373 s    0.357 s
+4 kHz        0.415 s    0.390 s
+8 kHz        0.345 s    0.341 s
+16 kHz       0.226 s    0.246 s
+
+The important result is not that the entire spectrum requires temporal EQ. Above the low-frequency transition, the measured decay is comparatively smooth. The strongest actionable temporal evidence occurs around the bass / low-mid transition.
+
+Representative decay-to-threshold ratios:
+
+Frequency    Left       Right
+63 Hz        1.19x      1.15x
+80 Hz        0.96x      0.76x
+100 Hz       1.27x      0.65x
+125 Hz       1.28x      0.73x
+160 Hz       1.29x      0.99x
+200 Hz       1.88x      1.79x
+250 Hz       3.34x      2.99x
+
+This gives particularly strong temporal evidence around 200–250 Hz in both channels.
+
+ACTUAL DELTA27 -> DELTA29 MACRO CHANGES
+
+The temporal model produces modest rather than wholesale tonal changes.
+
+Representative positive-macro changes:
+
+LEFT
+- 63 Hz: -0.035 dB
+- 80 Hz: 0.000 dB
+- 100 Hz: -0.174 dB
+- 125 Hz: -0.276 dB
+- 160 Hz: -0.280 dB
+- 200 Hz: -0.856 dB
+- 250 Hz: -0.944 dB
+- 315 Hz: -0.238 dB due to fade-out
+- >=350 Hz: 0 dB temporal change
+
+RIGHT
+- 63 Hz: no change because the macro term is already negative
+- 80–125 Hz: no change
+- 160 Hz: effectively no change
+- 200 Hz: -0.387 dB
+- 250 Hz: -0.691 dB
+- 315 Hz: -0.201 dB due to fade-out
+- >=350 Hz: 0 dB temporal change
+
+The dominant intervention is therefore approximately 0.4–0.95 dB less positive broad restoration around 200–250 Hz.
+
+This is large enough to be perceptually meaningful while remaining much smaller than the regional/fine corrections already present in the system.
+
+INDEPENDENT L/R BEHAVIOR
+
+Decay is calculated independently from the Left and Right impulse responses.
+
+The temporal confidence term is calculated independently per channel.
+
+The resulting positive-macro suppression is therefore independent L/R.
+
+As in DELTA26/27, the broad macro magnitude reference still contains shared L/R information. This checkpoint should not be described as having zero cross-channel information anywhere in the architecture.
+
+DELTA27 D17 extreme-HF repair also still uses the recovered D17 LR measurement as a shared broad measurement-validity trajectory because individual D17 L/R files were not recovered.
+
+WHY DELTA29 DOES NOT APPLY DECAY CORRECTION TO 20 kHz
+
+The full-spectrum temporal audit was useful because it showed where temporal differences are and are not meaningful.
+
+It did NOT justify applying a T20-derived magnitude modifier across the entire audible spectrum.
+
+At higher frequencies:
+- the decay estimates become increasingly influenced by directivity, reflections, microphone geometry, and early-arrival structure;
+- the perceptual modal-decay research used here does not justify aggressive HF magnitude changes;
+- D26/27 already reduces magnitude correction resolution and authority progressively upward.
+
+Therefore temporal authority is deliberately tapered out rather than extrapolated beyond the supporting evidence.
+
+RELATION TO DELTA28
+
+DELTA28 was the first diagnostic temporal-confidence experiment.
+
+It used a hand-designed 140–500 Hz window and compared decay to a channel-local baseline. It demonstrated the concept but was too binary/local to be a satisfactory general PPM rule.
+
+DELTA29 replaces that logic with:
+- a frequency-dependent perceptual decay reference;
+- a continuous decay ratio;
+- a smooth frequency authority taper;
+- explicit restriction to the range supported by the modal-decay evidence.
+
+DELTA28 should therefore be retained as an experimental precursor, not the preferred temporal methodology.
+
+CURRENT INTERPRETATION
+
+The early DELTA29 listening result — "this is sounding really calm" — is consistent with the hypothesis that DELTA27 was restoring slightly too much broad energy around 200–250 Hz despite persistent acoustic energy in that region.
+
+This does not yet prove the temporal model.
+
+The useful result is that:
+1. the subjective observation existed before the temporal calculation;
+2. the temporal analysis independently identified a plausible region;
+3. the resulting intervention was small and frequency/channel specific;
+4. the initial listening result moved in the predicted perceptual direction without requiring a generic low-mid shelf.
+
+NEXT VALIDATION
+
+Preserve DELTA27 as the magnitude-only control.
+
+Continue DELTA27 vs DELTA29 listening across:
+- piano;
+- acoustic bass;
+- male voice;
+- dense orchestral material;
+- electronic material with sustained low-mid content.
+
+Listen specifically for:
+- reduced held-up low-mid pressure;
+- improved articulation;
+- retained body and warmth;
+- retained DELTA27 openness and smoothness;
+- absence of thinning.
+
+If DELTA29 remains preferable across diverse material, temporal confidence should become a candidate permanent component of PPM.
+
+Do not immediately increase temporal authority simply because the first listening result is positive.
+
+CORE PRINCIPLE ESTABLISHED BY THIS EXPERIMENT
+
+Magnitude determines what spectral energy appears excessive or deficient.
+
+Temporal behavior helps determine how confident PPM should be about ADDING broad energy.
+
+Temporal persistence is therefore initially a correction-authority signal, not a second independent equalizer.
