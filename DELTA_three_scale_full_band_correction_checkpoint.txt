@@ -1,0 +1,248 @@
+PPM / DELTA MAGNITUDE CORRECTION — THREE-SCALE FULL-BAND APPROACH
+Checkpoint: DELTA26 / DELTA27
+Date: 2026-09-25
+
+PURPOSE
+-------
+Document the magnitude-correction approach that has produced the closest result so far to the desired presentation: open, effortless, smooth, clear, and suitable for long listening, while still correcting the complete 20 Hz–20 kHz range.
+
+The key change was to stop treating room/speaker magnitude correction as one smoothing resolution or one class of error. The response is instead considered at multiple spatial-frequency scales.
+
+CURRENT FOUNDATION
+------------------
+- Exact DELTA18 FIR is used as the base.
+- Left and right channels are corrected independently.
+- DELTA18 already contains prior positive and negative magnitude correction. It is not globally a cuts-only filter.
+- Later experiments are regenerated from DELTA18 rather than cascading DELTA19, DELTA20, etc.
+- Magnitude work only in this stage. DELTA18 phase is preserved by multiplying its spectrum by a real-positive magnitude transfer.
+- Correction covers 20 Hz–20 kHz.
+- Narrow/deep negative residuals are not automatically inverse-boosted.
+
+WHY THE LAYERED APPROACH
+------------------------
+A single smoothing setting cannot represent all perceptually relevant magnitude errors.
+
+Fine resolution is useful for identifying narrow positive ridges, especially at low and mid frequencies. However, removing only individual ridges can leave an entire region perceptually dense, held, or congested.
+
+A broader regional view can identify excess energy distributed across a band even when no single narrow peak explains the listening impression.
+
+A still broader macro view is needed to evaluate the overall tonal contour. Without it, an algorithm can remove local peaks successfully while leaving an entire octave or multi-octave region too prominent or too recessed.
+
+The working model is therefore:
+
+    measured response = macro shape + regional structure + fine structure
+
+Each scale receives different correction authority.
+
+THREE CORRECTION SCALES
+-----------------------
+
+1. FINE / LOCAL STRUCTURE
+
+Purpose:
+- Detect individual positive ridges and relatively narrow excesses.
+- Highest resolution and authority at low frequencies.
+- Resolution progressively broadens and authority falls toward the top octave.
+
+DELTA26 control points for approximate fine resolution:
+- 20 Hz: 1/48 octave
+- 100 Hz: 1/40
+- 300 Hz: 1/30
+- 500 Hz: 1/26
+- 1 kHz: 1/22
+- 1.5 kHz: 1/19
+- 3 kHz: 1/14
+- 6 kHz: 1/8
+- 10 kHz: 1/5
+- 16–20 kHz: about 1/3
+
+Fine authority also decreases continuously with frequency.
+
+Fine correction acts on positive structure only. It does not fill narrow nulls.
+
+
+2. REGIONAL / DENSITY STRUCTURE
+
+Purpose:
+- Detect broader energy accumulation that remains between individual peaks.
+- Address perceptual density, congestion, held energy, and lack of openness that a peak-only method can miss.
+
+Approximate DELTA26 regional resolution:
+- 20 Hz: ~1/12 octave
+- 100 Hz: ~1/10
+- 300 Hz: ~1/8
+- 1 kHz: ~1/6
+- 3 kHz: ~1/4
+- 6 kHz: ~1/3
+- 10 kHz: ~1/2
+- 20 kHz: ~1 octave
+
+Regional correction is also positive-excess-only. It does not use broad valleys as an instruction to fill cancellations.
+
+Listening result leading to this layer:
+DELTA24/25 improved when broader low-frequency and low-mid energy was considered in addition to fine ridges. The maximum notch depths did not change radically; the important change was the correction shape between peaks. This suggested that regional energy distribution was perceptually important.
+
+
+3. MACRO / OVERALL SPECTRAL SHAPE
+
+Purpose:
+- Evaluate broad tonal balance across the complete 20 Hz–20 kHz response.
+- Prevent the algorithm from solving local structure while leaving a whole spectral region globally high or low.
+
+The macro measurement is approximately octave-scale and the target is substantially broader.
+
+Unlike the fine and regional layers, the macro layer is allowed to make restrained cuts AND boosts because broad under-representation can be a real tonal-balance issue rather than a narrow cancellation.
+
+DELTA26 macro authority is intentionally gentle and decreases with frequency.
+
+Approximate macro authority:
+- 20–300 Hz: ~45%
+- 1 kHz: ~42%
+- 3 kHz: ~38%
+- 6 kHz: ~32%
+- 10 kHz: ~28%
+- 20 kHz: ~22%
+
+Approximate macro boost/cut cap narrows toward the extreme HF:
+- up to roughly +/-1.5 dB in lower regions
+- roughly +/-1.2 dB around several kHz
+- roughly +/-0.8 dB around 10 kHz
+- roughly +/-0.6 dB by 20 kHz
+
+The purpose is not to force a ruler-flat in-room response. The macro layer establishes controlled broad spectral balance while retaining a natural full-range contour.
+
+
+COMBINATION
+-----------
+The layers are not intended to be three unrelated EQ passes blindly stacked together.
+
+Conceptually:
+
+    macro residual    = broad measured response - broad desired contour
+    regional residual = regional response - macro response
+    fine residual     = fine response - regional response
+
+Macro residual may be corrected gently in either direction.
+Regional positive residual may be attenuated.
+Fine positive residual may be attenuated.
+
+The resulting components are combined into one magnitude transfer and applied to the exact DELTA18 FIR.
+
+DELTA26 safety limits on the newly added transfer were approximately:
+- maximum attenuation: -6.5 dB
+- maximum macro-derived boost: +1.5 dB
+
+The broad correction is intentionally much more constrained than local positive-excess attenuation.
+
+
+FULL-BAND PHILOSOPHY
+--------------------
+20 Hz–20 kHz should be evaluated and corrected. The important distinction is that “full-band correction” does not mean applying the same resolution and authority at every frequency.
+
+At low frequencies, fine and regional correction can have substantial authority because modal structure is comparatively broad in absolute time/frequency terms and is often repeatable.
+
+Moving upward, correction resolution becomes progressively broader. In the upper treble, correction should primarily address broad tonal shape rather than attempting to invert every microphone-position-dependent tooth.
+
+Therefore correction does not stop at 6 kHz, 10 kHz, or 16 kHz. Instead, the TYPE of correction changes continuously with frequency.
+
+
+MEASUREMENT-GEOMETRY LESSON
+---------------------------
+The microphone/stand configuration materially changed the measured high-frequency response.
+
+A later little-stand / exposed-UMIK measurement associated with DELTA17 showed a substantially smoother extreme-HF trajectory than the DELTA18 LR measurement used during the DELTA26 work.
+
+After broad 1/3-octave comparison and level alignment around 11.5–12.5 kHz, the D17 new-position LR trajectory was increasingly lower than D18 toward the extreme top:
+
+approximately:
+- 13 kHz: -0.42 dB
+- 14 kHz: -1.10 dB
+- 15 kHz: -2.12 dB
+- 16 kHz: -3.37 dB
+- 17 kHz: -4.83 dB
+- 18 kHz: -6.29 dB
+- 19 kHz: -7.50 dB
+- 19.9 kHz: -8.23 dB
+
+The important observation is not simply that D17 has “less treble.” Its broad trajectory is smoother: after the upper-treble region it continues to decline, while D18 develops a substantially different extreme-HF shape.
+
+This discrepancy is broad enough that it should not be treated as a tiny high-resolution ripple.
+
+
+DELTA27 EXTREME-HF REPAIR EXPERIMENT
+------------------------------------
+DELTA27 retains the exact DELTA26 three-scale correction engine but repairs the measurement presented to the engine in the questionable extreme-HF region.
+
+Method:
+1. Compare D17 new-mic-position LR with D18 LR using 1/3-octave broad smoothing.
+2. Align D17 level to D18 over approximately 11.5–12.5 kHz.
+3. Extract only the BROAD shape difference.
+4. Leave the D18 measurement unchanged through 13 kHz.
+5. Crossfade smoothly from D18 toward the D17-derived trajectory from 13–16 kHz using a cosine transition.
+6. Above 16 kHz, use the full D17-derived broad trajectory through 20 kHz.
+7. Apply this broad shape repair equally as a trajectory correction to the D18 L and R measurements while retaining each channel's own fine structure.
+8. Feed the repaired L/R measurements into the same DELTA26 three-scale algorithm.
+9. Apply the resulting independent L/R magnitude corrections to the exact DELTA18 FIR.
+
+This is a MEASUREMENT-DOMAIN repair, not an EQ added after DELTA26.
+
+An important result was that an 8+ dB measurement-shape disagreement near 20 kHz did NOT cause an 8 dB change in final EQ. The multiscale algorithm and reduced HF authority limited the actual D27-vs-D26 change to roughly half a dB at its largest in the 16–19 kHz region.
+
+Approximate D27 change relative to D26:
+- 16 kHz: +0.36 dB
+- 17 kHz: +0.52 dB
+- 18 kHz: +0.54 dB
+- 19 kHz: +0.42 dB
+- 20 kHz: +0.23 dB
+
+This is encouraging evidence that the architecture is not blindly inverting measurement artifacts.
+
+
+OPEN QUESTION / NEXT EXPERIMENT
+-------------------------------
+The D17 and D18 broad HF shapes begin separating before 16 kHz. After the alignment used above, D17 was approximately +1 dB relative to D18 around 10 kHz, equal near the 12 kHz anchor, and then progressively lower above ~13 kHz.
+
+DELTA27 intentionally does NOT import the entire D17 HF shape. It is a conservative extreme-HF repair beginning at 13 kHz.
+
+A reasonable next experiment is to evaluate whether the more coherent D17 broad HF trajectory should inform the measurement from approximately 8–10 kHz upward rather than only 13–20 kHz. This should be tested as a controlled measurement-shape substitution while leaving the successful three-scale correction architecture unchanged.
+
+
+CURRENT SUBJECTIVE RESULT
+-------------------------
+The three-scale approach is currently the closest result reached in this development sequence.
+
+DELTA26 was reported as being liked “a lot” and the layered approach as the closest achieved so far.
+
+The desired endpoint remains:
+- open
+- effortless
+- smooth
+- clear
+- relaxed
+- complete full-range tonal balance
+- no held low-mid/mid energy
+- no artificial HF rolloff
+- no over-correction of measurement-position interference
+
+Listening remains primary evidence. Measurements are used to diagnose, design, and verify rather than to override a repeatable listening result.
+
+
+DESIGN PRINCIPLES TO RETAIN
+---------------------------
+- Independent L/R correction.
+- Full 20 Hz–20 kHz evaluation.
+- Frequency-dependent resolution and authority.
+- Separate macro, regional, and fine representations.
+- Do not use narrow nulls as inverse-EQ targets.
+- Preserve successful broad tonal balance unless evidence supports changing it.
+- Treat extreme-HF microphone geometry/scattering as a measurement-validity problem before treating it as a speaker/room EQ problem.
+- Make measurement repairs before the correction engine rather than compensating afterward.
+- Regenerate experimental filters from the known foundation rather than cascading experimental generations.
+- Preserve a known-good version as a listening control.
+- Use listening comparisons to determine whether additional measured correction improves or degrades perceptual accuracy.
+
+STATUS
+------
+DELTA26: current three-scale full-band architecture / successful listening reference.
+DELTA27: same architecture with conservative D17-derived 13–20 kHz measurement-shape repair.
+Next candidate: test broader D17-derived HF trajectory beginning around 8–10 kHz, without altering the correction architecture.
