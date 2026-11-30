@@ -64,3 +64,51 @@ Positive gain requires stronger spatial, temporal, and physical evidence than cu
 V64 emphasized excess removal; V66 introduced bidirectional correction and was reported less stuffy. V68 restored upper macro balance but retained low-frequency excess. V69/V70 reduced lower-band excess but uniform headroom attenuation initially obscured the true level-matched residual. V70 reported +0.511 dB fine excess in the central stereo prediction, with independent speaker ceilings and temporal confidence not validated. These are intermediate candidates, not certified solutions. Do not repeat the pattern of delivering an intermediate filter as a completed solution.
 
 This amendment specifies the intended algorithm and acceptance contract. It does not certify existing filters, implement the solver, or guarantee that the physical room can meet every constraint.
+
+
+## Current governing checkpoint — V74/V75, 2026-11-29
+
+**V75 is the new preferred listening reference.** This section supersedes the V71 bidirectional fine/regional restoration policy and strict numerical acceptance priority above. Preserve those earlier sections as experimental history. Before any new SIGMA design, read this section, the original DELTA three-scale checkpoint, and DELTA29 temporal-confidence checkpoint.
+
+### Listening evidence and revised architecture
+V73 pursued zero excess at all three scales for central averaged L/R/LR but was reported to sound "sort of phasey and weird." The user suspected positive gain. This is a listening observation, not proof that boosts alone caused the problem; sharp cuts and boosts both change minimum-phase group delay. V74 returned to restrained correction and was reported to sound pretty good, with bass slightly too attenuated. V75 preserved V74 and restored broad bass energy; the user reported "This is probably the best filter we have made."
+
+| Scale | Negative correction | Positive correction |
+|---|---|---|
+| Macro | Yes | Yes, smooth, restrained, confidence-gated |
+| Regional | Yes | Disabled by default; only a future controlled experiment if justified |
+| Fine | Yes | Disabled |
+
+Retain independent L/R correction, full-band frequency-dependent resolution, coherent and incoherent stereo diagnostics, spatial confidence, and DELTA29 decay-dependent suppression of positive macro gain. No separate phase correction, all-pass, artificial alignment, or inversion of major cancellations. Keep a horizontal macro target, but prioritize temporal integrity and naturalness over forced local flatness. Persistent excess remains a diagnostic and correction objective, not permission for arbitrarily sharp EQ. Do not trade broad HF balance for lower peak metrics.
+
+### V74 design and V75 controlled change
+V74 was reported as a raw-data rebuild, with no V73 coefficients carried forward, 18 candidate settings, macro boosts limited to 1.5 dB before uniform gain adjustment, regional/fine cuts only, and DELTA29 temporal confidence. V75 was reported as the exact V74 foundation plus a smooth shared bass-only macro transfer, with about 2.9 dB maximum incremental lift and a smaller upper-bass adjustment. It preserves the individual correction and relative L/R phase relationship; the common minimum-phase transfer can still change absolute phase. The major 60–100 Hz stereo cancellation was not targeted for inversion. The V75 incremental boost is a specific bass-restoration experiment, not a new universal boost cap.
+
+Session-reported numerical results (not independently re-audited for this documentation update):
+
+| Metric | V73 | V74 | V75 |
+|---|---:|---:|---:|
+| Maximum absolute electrical group delay, 20 Hz–20 kHz, worst channel | 306 ms | 14.95 ms | 14.42 ms |
+| Mixer gain | — | -3 dB | -3 dB |
+
+V74 was reported to reduce worst-channel normalized late electrical energy by approximately 98% versus V73. V75 increased late energy slightly versus V74 but remained substantially below V73. Reported magnitude change V75 versus V74 above 300 Hz was less than 0.00005 dB. Eight Roon sample rates were reported verified for both V74 and V75.
+
+Predicted stereo macro deviations relative to the horizontal reference:
+
+| Frequency | V74 | V75 |
+|---|---:|---:|
+| 20 Hz | -3.74 dB | -1.37 dB |
+| 25 Hz | -2.83 dB | -0.81 dB |
+| 30 Hz | -2.07 dB | -0.44 dB |
+| 35 Hz | -1.62 dB | -0.33 dB |
+| 40 Hz | -1.48 dB | -0.48 dB |
+| 45 Hz | -1.65 dB | -0.87 dB |
+
+V74 reported stereo macro deviations of -0.058 to +0.003 dB at 2–6 kHz and -0.316 to +0.115 dB at 6–18 kHz. V75 was intended to preserve this balance. Remaining local excess and deficits are accepted provisionally rather than aggressively corrected. Electrical group delay is a diagnostic, not by itself proof of audibility or acoustic transparency.
+
+### Reproducibility and next steps
+Preserve the exact V75 packages as the listening control, V74 as the bass-only comparison control, and V73 as a rejected aggressive-correction experiment. Artifact names: SIGMA_75_PPM_MP_ROON_MULTIRATE.zip, SIGMA_75_PPM_MP_Camilla_96k.zip, SIGMA_75_PPM_MP_bass.png, SIGMA_75_PPM_MP_comparison.png; V74 additionally has SIGMA_74_PPM_MP_audit.txt and SIGMA_74_PPM_MP_solver.zip. These names identify session artifacts, not files committed by this documentation change.
+
+Do not redesign V75 merely to improve a graph. First establish repeatable listening evidence and fresh REW L/R/LR measurements at unchanged geometry and matched playback level. For future changes, isolate one variable, compare against exact V75, and verify rendered WAVs, sample-rate equivalence, headroom (including bass excursion limits), relative phase, electrical and predicted acoustic impulse behavior, absolute and normalized late energy, and full-band three-scale residuals. Report any unverified checks. Do not assert that the room is perfectly flat or that the mechanism behind the subjective improvement has been proven.
+
+The governing objective remains the flattest acoustically meaningful response with the least audible intervention. V75 is the preferred listening reference, not a certified final acoustic solution.
