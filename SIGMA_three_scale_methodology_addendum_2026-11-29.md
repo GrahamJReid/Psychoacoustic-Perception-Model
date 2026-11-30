@@ -34,3 +34,33 @@ Listening evidence: V60 restored previously missing high-frequency energy and so
 
 ## Acceptance rule
 The flattest acoustically meaningful response with the least audible intervention. Preserve full-range openness, low-mid clarity, natural transients and stereo integrity. Further changes require evidence beyond numerical improvement alone. This addendum records design decisions and experimental status; it does not modify production code or certify the filters.
+
+
+## Superseding SIGMA amendment — bidirectional three-scale magnitude correction (V71 onward)
+
+The user explicitly requires a horizontal full-band target, zero persistent correctable positive excess, and restoration of correctable deficits. This supersedes the earlier regional/fine attenuation-only policy for SIGMA, not the historical DELTA checkpoint.
+
+| Scale | Negative gain | Positive gain |
+|---|---|---|
+| Macro | Broad excess attenuation | Broad deficit restoration |
+| Regional | Regional density attenuation | Persistent regional deficit restoration |
+| Fine | Local peak attenuation | Local deficit restoration only with strong acoustic evidence |
+
+Use the historical frequency-dependent bandwidth schedules as the baseline. All six mechanisms share one target. Decompose nested responses M, R, F into M-T, R-M, F-R; these telescope to F-T. Structural residuals guide allocation of correction, but absolute deviations M-T, R-T, F-T determine acceptance. Do not independently invert all three absolute residuals and sum them. Jointly optimize and recalculate the actual smoothed acoustic power after every update, including minimum-phase realization and complex stereo summation. Broad gain must not be defeated by an unnecessarily restrictive finer-scale intermediate constraint; solve the final combined response.
+
+### Confidence and feasibility
+Positive gain requires stronger spatial, temporal, and physical evidence than cuts, especially at fine scales. Identify cancellations using aligned complex L/R, coherent versus incoherent power, position dependence and impulse evidence. Do not classify a whole frequency band as uncorrectable without evidence. Protect true nulls, driver excursion, distortion and headroom; document uncertainty and unresolved feasibility. Use scale-specific confidence and preserve the direct sound. No independent phase correction. A single fixed filter cannot guarantee exact flatness at every position or simultaneously satisfy incompatible coherent and individual targets.
+
+### Mandatory optimization and acceptance protocol
+- Read this addendum and the original DELTA checkpoint before each new design; consult temporal-confidence and macro listening checkpoints as relevant. Keep a known-good listening control (V61 for resolution; V66/V68 for reported openness and upper macro balance).
+- Use raw multi-position measurements and exact rendered reference filters. Group central repeats, evaluate offsets separately, and use independent held-out positions where possible.
+- Fix the tonal reference convention before optimization. Separate uniform makeup/headroom gain from frequency-selective gain. Never claim a ceiling pass merely because playback level decreased. Individual and coherent reference levels must be consistently defined, not assumed identical in SPL.
+- Evaluate macro, regional and fine absolute errors across 20 Hz–20 kHz for individual L/R and coherent stereo, with incoherent and partial-correlation diagnostics. Report worst positive and negative correctable deviations, frequencies, masks and spatial aggregation; median/RMS alone is insufficient.
+- Aim for zero persistent correctable positive excess, particularly bass through mids, and zero correctable deficits. Numerical tolerances must be explicit and distinguished from measurement uncertainty. Previously proposed engineering tolerances were 0.1 dB macro, 0.2 dB regional, 0.25 dB fine; these are not permission to stop removing demonstrably correctable excess. Preserve upper-band macro balance.
+- Use constrained or minimax joint optimization; prioritize feasibility of the full objective, then minimize intervention. Test alternative solver settings internally rather than asking the user to audition each failed numerical iteration. If constraints conflict, identify and quantify the conflict; do not claim exact feasibility without evidence.
+- Reopen actual FIR WAVs and validate the final combined response, channel mapping, headroom, minimum-phase behavior, ringing, group delay, and all eight Roon sample rates plus Camilla configuration. Report unimplemented checks explicitly. Fresh REW and matched-level listening remain necessary for acoustic validation.
+
+### V62–V70 lessons (session-reported, not independently re-audited here)
+V64 emphasized excess removal; V66 introduced bidirectional correction and was reported less stuffy. V68 restored upper macro balance but retained low-frequency excess. V69/V70 reduced lower-band excess but uniform headroom attenuation initially obscured the true level-matched residual. V70 reported +0.511 dB fine excess in the central stereo prediction, with independent speaker ceilings and temporal confidence not validated. These are intermediate candidates, not certified solutions. Do not repeat the pattern of delivering an intermediate filter as a completed solution.
+
+This amendment specifies the intended algorithm and acceptance contract. It does not certify existing filters, implement the solver, or guarantee that the physical room can meet every constraint.
