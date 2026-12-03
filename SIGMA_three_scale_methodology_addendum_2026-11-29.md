@@ -112,3 +112,73 @@ Preserve the exact V75 packages as the listening control, V74 as the bass-only c
 Do not redesign V75 merely to improve a graph. First establish repeatable listening evidence and fresh REW L/R/LR measurements at unchanged geometry and matched playback level. For future changes, isolate one variable, compare against exact V75, and verify rendered WAVs, sample-rate equivalence, headroom (including bass excursion limits), relative phase, electrical and predicted acoustic impulse behavior, absolute and normalized late energy, and full-band three-scale residuals. Report any unverified checks. Do not assert that the room is perfectly flat or that the mechanism behind the subjective improvement has been proven.
 
 The governing objective remains the flattest acoustically meaningful response with the least audible intervention. V75 is the preferred listening reference, not a certified final acoustic solution.
+
+
+## Current governing checkpoint — V77 strict subtractive experiment, 2026-12-02
+
+**V77 (SIGMA_77_STRICT_MP) is the preferred SIGMA listening reference.** This supersedes V75 as the preferred listening control and the frequency-dependent fine-scale / positive-macro default for this branch. Preserve V75, V76, and V78 as comparison controls. This is an experimental acoustic-normalization branch, not a validation of the complete PPM auditory model or a universal room-EQ prescription.
+
+### Motivation and listening evidence
+After several days with V75, the listener reported possible stiffness and excess mid/low-mid energy. V76 applied additional shared midrange attenuation but introduced a reported ~1.5 dB median macro reduction; this did not settle the underlying design question. The listener requested a clean raw-data rebuild, fixed horizontal lines selected visually, and removal of every positive excess at 1/48 octave rather than balancing cuts against deficit restoration. V77 was reported to sound better than many previous experiments. After the V78 comparison, the listener described V77 as sounding "the most right", with occasional audible low-mid cancellations, a detailed and smooth top end, an open sound and a very calm presentation. V78's small treble changes were judged potentially not worth pursuing. These are subjective observations, not blinded or level-matched proof of causation.
+
+### Fixed reference and correction policy
+- Use the uncorrected L/R/LR graphs at identical axes and calibration to select a horizontal reference near the visually evident bulk of the spectrum, without anchoring to major cancellations. The listener chose **L = 80.0 dB, R = 80.0 dB, LR = 85.0 dB**. These levels are specific to this dataset and its REW export offset convention; do not silently reinterpret them as calibrated listening SPL, transfer them to another measurement setup, or change them during optimization.
+- Interpret the line as a ceiling, not an obligation to fill deficits. Apply no positive frequency-selective EQ, no null inversion, no cancellation masks for excess removal. Use 1/48-octave smoothing throughout 20 Hz–20 kHz, including the treble, rather than progressively relaxing the smoothing resolution. Retain the macro/regional views as diagnostics, not independent restoration targets.
+- Derive independent minimum-phase L/R cuts from raw measurements, then use shared attenuation where necessary to enforce the coherent stereo ceiling. Recompute after rendering; no independent excess-phase correction, delay alignment, or all-pass processing. Minimum-phase magnitude correction still changes phase and group delay.
+- No post-hoc reference movement or counting mixer attenuation as successful correction. The 0.10 dB working margin is numerical protection, not permission to leave positive excess.
+- Select the least mean attenuation among tested feasible candidates, not an arbitrarily lowered overall level. No claim of a globally optimal solution.
+
+### Actual V77 implementation (inspected solver and audit)
+Source archive: Sigma Mytek Raw Impulse zip(1).zip, five sets A/B/C (central repeats) and six inches left/right; each has raw L, R, measured LR. Read REW impulse start times and data offsets, align complex spectra using acoustic timing metadata, and retain measured LR for comparison with predicted coherent L+R. Central repeats are averaged in power, not independent spatial positions. Predicted stereo power is |H_L F_L + H_R F_R|^2, averaged across A/B/C, rather than applying an EQ directly to measured LR. Raw measured/predicted LR discrepancy: median absolute 0.0821 dB, maximum 2.9844 dB.
+
+Use logarithmic rectangular power integration over a 1/48-octave window, 128 intervals per window (log2 step 1/(48*128)); 61,230 in-band grid points. For individual channel power P and fixed ceiling T, compute smoothed excess max(10 log10(S[P])-T+0.10,0), smooth the proposed cut in log frequency, and iteratively subtract it. Test Gaussian widths 25,45,90 grid samples, independent cuts then shared stereo cuts, with render-aware shared refinement. Selected width 25. Realize minimum phase by real cepstrum, 96 kHz, 1,048,576-point FFT, truncate to 262,144 stereo samples with final 8,192-sample cosine taper, render float32 and reopen. Apply the tiny numerical unity adjustment (0.0012727 dB) to keep the electrical transfer at or below unity. Check interpolated moving-integral extrema and endpoints in addition to grid points. This is the implemented finite interpolated model, not a mathematical bound on all possible real acoustic responses.
+
+### Results (read from existing V77 audit; not independently rerun for this commit)
+| Curve | Raw maximum (measured) dB | Fixed ceiling dB | Predicted interpolated maximum dB | Positive grid count |
+|---|---:|---:|---:|---:|
+| L | 91.489323 | 80 | 79.898597 | 0 |
+| R | 90.115835 | 80 | 79.898682 | 0 |
+| LR | 94.952597 | 85 | 84.898677 | 0 |
+
+Central power-average prediction passed all three ceilings. Individual positions did not:
+| Position | L max dB | R max dB | LR max dB |
+|---|---:|---:|---:|
+| A | 80.037 | 80.197 | 85.076 |
+| B | 80.074 | 80.049 | 85.079 |
+| C | 82.618 | 81.627 | 85.058 |
+| 6 in left | 89.778 | 85.718 | 92.684 |
+| 6 in right | 87.944 | 85.828 | 89.644 |
+
+No fresh REW verification has been performed; do not claim zero excess at every position or in the physical room. V77 maximum absolute electrical group delay 137.0853 ms; normalized electrical energy after 20 ms L=0.00092392, R=0.00082970. Electrical maximum gain -0.0001002 dB. The maximum group delay is much larger than V75's reported 14.42 ms, yet V77 is preferred. Treat delay, ringing and acoustic temporal behavior as important diagnostics, not a scalar predictor of preference. This observation does not establish that high group delay is inaudible.
+
+### V78 controlled treble-restoration comparison
+V78 retained V77 and tested broad shared positive macro treble restoration with local negative ceiling protection. No independent phase correction. It passed the same central ceiling (interpolated maxima 79.960832, 79.961381, 84.960826 dB) with maximum added gain 0.5277 dB; below 1.5 kHz difference <0.00003 dB. Read from existing V78 audit:
+| Band | V77 stereo relative to 85 dB | V78 stereo relative to 85 dB |
+|---|---:|---:|
+| 2–4 kHz | -2.288 | -2.208 |
+| 4–8 kHz | -1.679 | -1.598 |
+| 8–12 kHz | -1.442 | -1.365 |
+| 12–16 kHz | -3.801 | -3.486 |
+| 16–20 kHz | -6.467 | -6.167 |
+
+Most top-octave deficit existed before EQ; raw central LR 16–20 kHz band approximately 78.0 dB versus offset positions approximately 75.8 dB. Measurement geometry, microphone calibration/directivity and stand scattering are plausible confounds, not proven causes. See DELTA26/27 geometry lesson. V78 capped added gain in 16–20 kHz to approximately 0.30 dB. Restore neither narrow dips nor the extreme-HF rolloff without new evidence. Given the small improvement and listener preference, V78 is a comparison candidate, not the successor.
+
+### Artifact identity and reproduction
+SHA-256 values computed from actual session files on 2026-12-02 (local time):
+| Artifact | SHA-256 |
+|---|---|
+| SIGMA_77_STRICT_MP_96000Hz.wav | b87797a68cfc6d31025a66f3d3a487d744c98b403da80d72f9895a0c68dd67b1 |
+| SIGMA_77_STRICT_MP_Camilla_96k.zip | 323e0842956f3b4eb75fdecefec54e3edfaf668842dc477feceac9cb3fea5ae5 |
+| SIGMA_77_STRICT_MP_ROON_MULTIRATE.zip | 4037da8aa0ed0279f32cd16e9602ae0a6be1bba3fe08ebadfccc572e153936d1 |
+| SIGMA_77_STRICT_MP_solver.zip | 8ae02d1ba9bf78490ba38a32a0b73e0bc29f86a7a6aff773e8319b4408843874 |
+| SIGMA_77_STRICT_MP_response.csv | 7904e76cdef426482a3fed23550432b86cc5d045d9b5b1f141bed4cb08864941 |
+| SIGMA_77_STRICT_MP_audit.txt | fa542dc102763c4e1f8918d488248f4a3ca38e8115247c2d9835470d2a172128 |
+| SIGMA_78_STRICT_MP_Camilla_96k.zip | 17a10b476eecfb673c8793cefd2b35b086c28628b3f068e213df4c2e21c22e24 |
+| SIGMA_78_STRICT_MP_ROON_MULTIRATE.zip | 7a76ea90a1a301eceea750a53bcfc194c07743e6a18f5578946eb10aff3cc950 |
+
+These are references to session artifacts, not binary files committed here. V77 solver ZIP contains solve.py, s77.py and audit; source uses session-specific /tmp and /mnt/data paths and will need path adaptation to run elsewhere. Preserve exact binaries separately.
+
+Camilla: 96 kHz, 2048 chunk size, rate adjust enabled, target level 2048, adjust period 10, BlackHole 16ch stereo capture -> Mytek Brooklyn DAC stereo playback, -3 dB mixer per channel, WAV channel 0=L/1=R. Roon: eight rates 44.1/48/88.2/96/176.4/192/352.8/384 kHz, mixer gain incorporated, 10 ms common input padding at 96 kHz, bandlimited resampling with sample-rate gain scaling. Reported reopened maximum V77 magnitude mismatch 0.000004765 dB, V78 0.000005124 dB over 20 Hz–20 kHz. V77 arbitrary bounded-PCM peak output upper bound with mixer +13.39/+13.76 dB; clipping is not excluded for arbitrary signals despite negative sinusoidal gain. Monitor clipping and manage headroom; do not infer a universal no-clipping guarantee from the -3 dB mixer.
+
+### Forward policy
+Preserve V77 unchanged as the primary listening baseline. The working hypothesis is that eliminating fine-scale positive excess without redistributing energy into deficits can improve clarity and calmness for this system. Do not treat the hypothesis as proven or universally applicable. Read this checkpoint before subsequent SIGMA designs. Do not automatically add bass/treble gain, fill cancellations, or reintroduce the signed multiscale optimizer. Further EQ experiments should branch only on persistent listening or measurement evidence, hold the chosen ceiling fixed, and compare against the exact V77 artifact at matched levels. Occasional low-mid cancellations are currently tolerated; investigate geometry/treatment first if they become objectionable. Fresh central and offset REW L/R/LR, direct/early/late response and clipping assessment are the next validation steps, not prerequisites for enjoying the current filter. The user's present goal is stable, satisfying everyday listening, not continuous numerical optimization.
