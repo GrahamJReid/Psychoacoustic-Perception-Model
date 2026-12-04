@@ -1,0 +1,65 @@
+Beta 12 LF Ceiling / No-Boost Architecture
+Date: 2026-09-13
+
+CORE RULE
+As the loudspeaker exits its reliable LF operating region, the physical reference line transitions from a required target into a ceiling.
+
+- Natural speaker/room response at or below the line is allowed.
+- Stable room-supported excess above the line may be attenuated.
+- Natural LF deficits are not boosted merely to force flat extension.
+- This is a physical authority constraint, not a replacement for PPM.
+
+PPM RELATIONSHIP
+PPM remains the perceptual optimization layer. It may still attenuate LF energy when perceptual and physical evidence justify it. It may not manufacture deep extension by boosting a natural loudspeaker bandwidth deficit toward a flat target.
+
+SPEAKER SPECIFICITY
+The principle may generalize, but the frequencies do not. For the current ATC SCM20ASL Mk2 system, the experimental transition is approximately 75-85 Hz, with no-boost behavior especially relevant around and below roughly 55-60 Hz. These values belong to this speaker, room, placement, and measurement set.
+
+Benign room gain is not removed merely to reproduce the loudspeaker datasheet rolloff. If the room naturally extends useful response up to the physical ceiling, that energy may remain.
+
+INDEPENDENT CHANNELS
+L and R remain separate acoustic systems. LF magnitude decisions are derived independently from L A/B/C and R A/B/C. LR remains interaction and validation evidence, not a source for a shared spectral correction.
+
+PHASE IS SEPARATE
+The ceiling/no-boost rule is independent of differential phase correction. Beta 12.10 replaced the aggressive inherited Beta 12.5 LF phase solution with a small, evidence-bounded differential move. Beta 12.12 preserves that restrained phase architecture while changing LF magnitude authority. Do not maximize LR coherence merely because a larger rotation improves summed magnitude.
+
+EXPERIMENTAL SEQUENCE
+Beta 12.9: very good overall, but LF remained somewhat blurry/bloated and retained aggressive inherited differential phase.
+
+Beta 12.10: magnitude essentially preserved while LF differential phase authority was drastically reduced. Bass became tighter and more precise, but somewhat lean/clamped.
+
+Beta 12.11: small manual broad LF release; useful diagnostically but not preferred because the amount was hand-selected.
+
+Beta 12.12: replaced the manual release with the ceiling/no-boost rule. Preserve 12.10 phase; derive L/R LF behavior independently from A/B/C evidence; allow room-supported energy up to the line; attenuate stable excess; do not boost natural LF deficits; transition smoothly to normal physical-line/PPM authority above the LF hinge.
+
+In the current measurements, roughly 45-55 Hz was naturally below the line and therefore received no boost. The strong room-supported region around 59-60 Hz still required attenuation because it exceeded the ceiling.
+
+LISTENING EVIDENCE
+Beta 12.12 was described as more natural and then clarified as sounding really good. This is validation evidence, not a target-setting instruction.
+
+Observed sequence:
+- aggressive phase + strong LF closeout: blurry/bloated LF
+- restrained phase + inherited closeout: tight/precise but somewhat clamped
+- restrained phase + ceiling/no-boost authority: tight/precise and substantially more natural
+
+NEXT MEASUREMENT
+Do not immediately voice Beta 12.12 further. Remeasure L A/B/C, R A/B/C, and LR A/B/C. The purpose is to understand the acoustic result that produced the strong listening outcome, not automatically flatten remaining departures.
+
+GENERALIZABLE ARCHITECTURE
+- target-to-ceiling transition as a speaker exits reliable LF bandwidth
+- no manufactured extension from boosting natural bandwidth deficits
+- benign room gain may remain
+- stable excess may be attenuated
+- PPM remains active inside physical constraints
+- L/R remain independent
+- magnitude and phase authority remain separate
+
+SYSTEM-SPECIFIC UNTIL RE-DERIVED
+- 55-60 Hz deep-LF boundary
+- 75-85 Hz transition region
+- attenuation around 59-60 Hz
+- exact A/B/C confidence thresholds
+- current differential phase curve
+
+CURRENT WORKING PRINCIPLE
+Above the speaker-specific LF transition, the physical line functions as a target and PPM operates with normal physically justified authority. Through the transition, positive correction authority progressively decreases as the loudspeaker leaves reliable bandwidth. Below the transition, the physical line functions primarily as a ceiling: natural deficits are not filled, benign room-supported extension is allowed, stable excess may be cut, and PPM may still attenuate but may not manufacture extension.
